@@ -1,22 +1,28 @@
-@import "tailwindcss";
+﻿@import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --background: #f7f8fa;
+  --foreground: #242c38;
+  --card: #ffffff;
+  --muted: #f0f2f5;
+  --muted-foreground: #657080;
+  --border: #e3e6eb;
+  --primary: #216ee4;
+  --shadow-card: 0 1px 2px rgb(23 43 77 / 0.05);
 }
+
+@custom-variant dark (&:is(.dark *));
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+  --color-card: var(--card);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-primary: var(--primary);
+  --font-sans: Arial, Helvetica, sans-serif;
+  --font-mono: ui-monospace, monospace;
 }
 
 body {
@@ -24,3 +30,40 @@ body {
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
 }
+
+html.dark {
+  color-scheme: dark;
+  --background: #14171c;
+  --foreground: #f1f5f9;
+  --card: #1b2027;
+  --muted: #242a33;
+  --muted-foreground: #94a3b8;
+  --border: #303640;
+  --primary: #1677ff;
+  --shadow-card: 0 1px 2px rgb(0 0 0 / 0.3);
+}
+
+html.dark body {
+  background: var(--background);
+  color: var(--foreground);
+}
+
+html.dark [class~="bg-white"] { background-color: #191d24 !important; }
+html.dark [class~="bg-neutral-50"] { background-color: #15191f !important; }
+html.dark [class~="bg-neutral-100"] { background-color: #252a33 !important; }
+html.dark [class~="bg-indigo-50"] { background-color: #25253a !important; }
+html.dark [class~="text-neutral-900"] { color: #e7eaf0 !important; }
+html.dark [class~="text-neutral-700"] { color: #c3c9d4 !important; }
+html.dark [class~="text-neutral-600"] { color: #a0a8b6 !important; }
+html.dark [class~="text-neutral-500"] { color: #8992a1 !important; }
+html.dark [class~="border-neutral-100"],
+html.dark [class~="border-neutral-200"],
+html.dark [class~="border-neutral-300"] { border-color: #343a45 !important; }
+html.dark [class~="divide-neutral-200"] > :not(:last-child) { border-color: #343a45 !important; }
+html.dark [class~="hover:bg-neutral-50"]:hover,
+html.dark [class~="hover:bg-neutral-100"]:hover { background-color: #252a33 !important; }
+
+@utility shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
